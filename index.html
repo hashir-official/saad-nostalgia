@@ -1,93 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saad's Ebook Store - 8 Premium Ebooks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saad Store - Ebooks</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0a0a0f;color:#fff;overflow-x:hidden;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 5%}
-.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:#ff3d00}
-.badge{background:#ff3d00;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700}
-.hero{text-align:center;padding:20px 20px 0}
-.hero h1{font-size:clamp(28px,5vw,52px);line-height:1.1}.hero h1 span{color:#ffcc00}
-.hero p{opacity:.7;margin-top:10px;font-size:15px}
-.slider-wrap{position:relative;max-width:1100px;margin:20px auto;height:480px;display:flex;align-items:center;justify-content:center}
-.slider{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:1200px}
-.card{position:absolute;width:260px;height:380px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:all .65s cubic-bezier(.25,1,.35,1);cursor:pointer;box-shadow:0 20px 50px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);opacity:0;pointer-events:none;transform:translateX(0) scale(.7)}
-.card.active{opacity:1;z-index:5;transform:translateX(0) scale(1.05);pointer-events:auto}
-.card.prev1{opacity:.9;z-index:4;transform:translateX(-280px) scale(.88) rotateY(18deg)}
-.card.next1{opacity:.9;z-index:4;transform:translateX(280px) scale(.88) rotateY(-18deg)}
-.card.prev2{opacity:.4;z-index:3;transform:translateX(-500px) scale(.72) rotateY(25deg)}
-.card.next2{opacity:.4;z-index:3;transform:translateX(500px) scale(.72) rotateY(-25deg)}
-.card .icon{font-size:42px}
-.card h2{font-size:26px;line-height:1.1;margin:12px 0 8px}
-.card p{font-size:13px;opacity:.85;line-height:1.5}
-.card .price{margin-top:14px}
-.card .price b{font-size:24px}.card .price s{opacity:.6;font-size:14px;margin-left:6px}
-.btn{background:#fff;color:#000;border:none;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
-.c1{background:linear-gradient(160deg,#E1306C,#833AB4)} .c2{background:linear-gradient(160deg,#4285F4,#34A853)} .c3{background:linear-gradient(160deg,#1877F2,#0A4AA3)} .c4{background:linear-gradient(160deg,#0A66C2,#004182)} .c5{background:linear-gradient(160deg,#FF6B6B,#8E44AD)} .c6{background:linear-gradient(160deg,#7B2FF7,#00C9A7)} .c7{background:linear-gradient(160deg,#F7DF1E,#000)} .c7 h2,.c7 p{color:#000} .c7 .btn{background:#000;color:#F7DF1E} .c8{background:linear-gradient(160deg,#000,#25F4EE)}
-.arrows{display:flex;gap:16px;justify-content:center;margin-top:10px}
-.arrows button{width:58px;height:58px;border-radius:50%;border:1px solid #333;background:#1a1a22;color:#fff;font-size:24px;cursor:pointer;transition:.2s}.arrows button:hover{background:#ff3d00;transform:scale(1.1)}
-.dots{display:flex;gap:8px;justify-content:center;margin:16px 0}.dots span{width:8px;height:8px;border-radius:20px;background:#333;transition:.3s;cursor:pointer}.dots span.active{width:28px;background:#ff3d00}
-.info{text-align:center;min-height:60px;padding:0 20px}.info h3{font-size:22px}.info p{opacity:.7;font-size:14px}
-.bottom{max-width:900px;margin:20px auto 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:0 20px;text-align:center}.bottom div{background:#15151d;padding:16px;border-radius:14px;font-size:13px}
-.bottom b{display:block;font-size:18px;margin-bottom:4px}
-@media(max-width:700px){.card.prev2,.card.next2{display:none}.card.prev1{transform:translateX(-170px) scale(.78)}.card.next1{transform:translateX(170px) scale(.78)}.slider-wrap{height:430px}.bottom{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0a0a15;color:white;overflow-x:hidden}
+#loader{position:fixed;inset:0;background:#0a0a15;z-index:999;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;letter-spacing:2px;transition:.6s}
+#bg{position:fixed;inset:0;z-index:-1}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.6;animation:float 8s infinite alternate}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-60px)}}
+header{text-align:center;padding:70px 20px 30px}
+header h1{font-size:42px}
+header h1 span{color:#a855f7}
+header p{opacity:.7;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:20px;max-width:1000px;margin:auto}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:20px;text-align:center;backdrop-filter:blur(10px);opacity:0;transform:translateY(40px);transition:.6s}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-10px) scale(1.03);border-color:#a855f7;box-shadow:0 20px 40px rgba(168,85,247,.4)}
+.card img{width:100%;border-radius:12px;height:160px;object-fit:cover;background:#222}
+.card h3{margin:12px 0 5px}
+.card p{font-size:13px;opacity:.7}
+.price{font-size:20px;font-weight:800;margin:10px 0;color:#22c55e}
+.btn{display:block;background:#a855f7;color:white;padding:12px;border-radius:12px;text-decoration:none;font-weight:800;transition:.15s}
+.btn:active{transform:scale(.92);background:#7c3aed}
 </style>
 </head>
 <body>
-<header><div class="logo">SAAD<span>.STORE</span></div><div class="badge">8 EBOOKS BUNDLE 🔥</div></header>
-<div class="hero"><h1>Learn Ads. <span>Earn Real.</span></h1><p>Arrow dabao aur agli ebook slide ho ke dekhlo - bilkul cans wali smoothness ke sath</p></div>
-<div class="slider-wrap"><div class="slider" id="slider"></div></div>
-<div class="arrows"><button onclick="move(-1)">←</button><button onclick="move(1)">→</button></div>
-<div class="dots" id="dots"></div>
-<div class="info"><h3 id="title">Instagram Ads Mastery</h3><p id="desc">Reels + Story Ads se clients kaise laayein - Full Step by Step</p></div>
-<div class="bottom"><div><b>⚡ Instant Access</b>Payment ke baad turant download</div><div><b>📱 Mobile Friendly</b>Phone pe bhi asani se parhein</div><div><b>🇵🇰 Urdu + English</b>Asan language me samjhaya hua</div></div>
+
+<div id="loader">SAAD STORE ✨</div>
+<div id="bg">
+<div class="blob" style="width:300px;height:300px;background:#a855f7;top:10%;left:5%"></div>
+<div class="blob" style="width:250px;height:250px;background:#22c55e;bottom:10%;right:5%;animation-delay:1s"></div>
+<div class="blob" style="width:200px;height:200px;background:#f59e0b;top:50%;left:40%;animation-delay:2s"></div>
+</div>
+
+<header>
+<h1>Learn. <span>Earn.</span> Grow.</h1>
+<p>Best Ebooks in Pakistan - Seedha WhatsApp pe order karo</p>
+</header>
+
+<div class="grid">
+<div class="card"><img src="https://via.placeholder.com/300x160/7c3aed/fff?text=Canva"><h3>Canva Mastery</h3><p>Design seekho, client pakro</p><div class="price">Rs 499</div><a class="btn" href="https://wa.me/923361841885?text=Assalam%20o%20Alaikum%2C%20mujhe%20Canva%20Mastery%20Ebook%20chahiye%20-%20Rs%20499">Buy Now</a></div>
+
+<div class="card"><img src="https://via.placeholder.com/300x160/2563eb/fff?text=Facebook+Ads"><h3>Facebook Ads</h3><p>Ads chalao, paisa kamao</p><div class="price">Rs 799</div><a class="btn" href="https://wa.me/923361841885?text=Assalam%20o%20Alaikum%2C%20mujhe%20Facebook%20Ads%20Ebook%20chahiye%20-%20Rs%20799">Buy Now</a></div>
+
+<div class="card"><img src="https://via.placeholder.com/300x160/059669/fff?text=YouTube"><h3>YouTube Growth</h3><p>Channel grow karo</p><div class="price">Rs 599</div><a class="btn" href="https://wa.me/923361841885?text=Assalam%20o%20Alaikum%2C%20mujhe%20YouTube%20Growth%20Ebook%20chahiye%20-%20Rs%20599">Buy Now</a></div>
+
+<div class="card"><img src="https://via.placeholder.com/300x160/dc2626/fff?text=Freelancing"><h3>Freelancing</h3><p>Fiverr / Upwork se earning</p><div class="price">Rs 999</div><a class="btn" href="https://wa.me/923361841885?text=Assalam%20o%20Alaikum%2C%20mujhe%20Freelancing%20Ebook%20chahiye%20-%20Rs%20999">Buy Now</a></div>
+</div>
+
 <script>
-const data=[
-{icon:"📸",t:"Instagram Ads Mastery",d:"Reels + Story Ads se clients kaise laayein - Full Step by Step",c:"c1",price:"999"},
-{icon:"🔍",t:"Google Ads Pro",d:"Search + YouTube Ads se high paying clients pakro",c:"c2",price:"999"},
-{icon:"💙",t:"Meta Ads Expert",d:"Facebook + Instagram Ads ka complete formula",c:"c3",price:"999"},
-{icon:"💼",t:"LinkedIn Ads",d:"B2B clients aur premium brands ke liye LinkedIn Ads",c:"c4",price:"999"},
-{icon:"🎨",t:"Canva Ads Design",d:"Ads ke liye viral designs jo click karwayein",c:"c5",price:"799"},
-{icon:"🏆",t:"Canva Master Class",d:"Canva se A to Z - Thumbnails se leke Brand Kit tak",c:"c6",price:"1299"},
-{icon:"⚡",t:"JavaScript Master Class",d:"JS seekho, websites banao aur freelancing start karo",c:"c7",price:"1499"},
-{icon:"🎵",t:"TikTok Ads",d:"TikTok pe viral ads - Low budget, high sales",c:"c8",price:"999"},
-];
-let cur=0;
-const slider=document.getElementById('slider');
-const dotsBox=document.getElementById('dots');
-data.forEach((e,i)=>{
-let div=document.createElement('div');
-div.className='card '+e.c;
-div.innerHTML=`<div><div class="icon">${e.icon}</div><h2>${e.t}</h2><p>${e.d}</p></div><div><div class="price"><b>Rs ${e.price}</b> <s>Rs 2999</s></div><button class="btn" onclick="buy('${e.t}')">BUY NOW →</button></div>`;
-div.onclick=()=>{cur=i;render()};
-slider.appendChild(div);
-let d=document.createElement('span');d.onclick=()=>{cur=i;render()};dotsBox.appendChild(d);
-});
-function render(){
-const cards=[...document.querySelectorAll('.card')];
-cards.forEach((card,i)=>{
-card.className='card '+data[i].c;
-let diff=i-cur;
-if(diff===0) card.classList.add('active');
-else if(diff===1||diff===-7) card.classList.add('next1');
-else if(diff===-1||diff===7) card.classList.add('prev1');
-else if(diff===2||diff===-6) card.classList.add('next2');
-else if(diff===-2||diff===6) card.classList.add('prev2');
-});
-document.getElementById('title').innerText=data[cur].t;
-document.getElementById('desc').innerText=data[cur].d;
-[...dotsBox.children].forEach((d,i)=>d.className=i===cur?'active':'');
-}
-function move(dir){cur=(cur+dir+data.length)%data.length;render()}
-function buy(name){alert(name+" - Order ke liye WhatsApp pe message karein!")}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
-let startX=0;slider.addEventListener('touchstart',e=>startX=e.touches[0].clientX);slider.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(dx<-50)move(1);if(dx>50)move(-1)});
-render();
-setInterval(()=>{move(1)},5000);
+setTimeout(()=>{document.getElementById('loader').style.opacity='0';setTimeout(()=>document.getElementById('loader').style.display='none',600)},1200);
+let obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')})},{threshold:.2});
+document.querySelectorAll('.card').forEach(c=>obs.observe(c));
+window.addEventListener('scroll',()=>{document.getElementById('bg').style.transform=`translateY(${window.scrollY*0.2}px)`;});
 </script>
 </body>
 </html>
