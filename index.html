@@ -3,177 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAAD STORE ✨ - Ebooks</title>
+<title>SAAD STORE ✨</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{overflow-x:hidden;min-height:100vh;color:white}
+body{overflow-x:hidden;min-height:100vh;color:white;background:#000;cursor:none}
+a,button,input{cursor:none}
 
-/* ===== 3D CARTOON BACKGROUND ===== */
-.sky{
-  position:fixed;inset:0;z-index:-3;
-  background:linear-gradient(180deg,#1a0b2e 0%, #4a1a6b 40%, #ff6b9d 75%, #ff9a5a 100%);
-  overflow:hidden;
-}
-.sun{
-  position:absolute;top:60px;right:8%;width:110px;height:110px;
-  background:radial-gradient(circle,#fff59d,#ffeb3b,#ff9800);
-  border-radius:50%;box-shadow:0 0 60px #ffeb3b,0 0 120px #ff9800;
-  display:flex;align-items:center;justify-content:center;font-size:45px;
-  animation:sunFloat 4s ease-in-out infinite;
-}
-@keyframes sunFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(5deg)}}
-.cloud{position:absolute;background:white;border-radius:50px;opacity:.95;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
-.cloud:before,.cloud:after{content:'';position:absolute;background:white;border-radius:50%}
+/* ===== INTRO ===== */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:.7s}
+#intro.hide{opacity:0;pointer-events:none;transform:scale(1.15)}
+.intro-logo{font-size:62px;font-weight:900;letter-spacing:3px;line-height:1.1}
+.intro-logo span{color:#000;background:#fff;padding:0 14px;border-radius:12px;box-shadow:0 0 35px #fff}
+.intro-sub{margin:15px 0;color:#bbb;font-size:15px}
+.intro-bird{font-size:90px;animation:fly 2s ease-in-out infinite;filter:grayscale(1)}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-15px) rotate(5deg)}}
+.enter-btn{margin-top:25px;background:#fff;color:#000;border:none;padding:17px 45px;border-radius:50px;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 0 35px #fff;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+.intro-small{margin-top:15px;font-size:12px;color:#666}
+
+/* ===== BLACK & WHITE BACKGROUND ===== */
+.sky{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,#000 0%, #222 35%, #555 70%, #888 100%);overflow:hidden}
+.sun{position:absolute;top:60px;right:8%;width:110px;height:110px;background:radial-gradient(circle,#fff,#ccc,#888);border-radius:50%;box-shadow:0 0 60px #fff;display:flex;align-items:center;justify-content:center;font-size:45px;filter:grayscale(1);animation:sunFloat 4s ease-in-out infinite}
+@keyframes sunFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.cloud{position:absolute;background:#fff;border-radius:50px;opacity:.95}
+.cloud:before,.cloud:after{content:'';position:absolute;background:#fff;border-radius:50%}
 .cloud1{width:140px;height:45px;top:12%;left:-150px;animation:cloudMove 28s linear infinite}
-.cloud1:before{width:60px;height:60px;top:-28px;left:20px}
-.cloud1:after{width:45px;height:45px;top:-20px;left:70px}
-.cloud2{width:110px;height:38px;top:22%;left:-120px;animation:cloudMove 35s linear infinite;animation-delay:8s;opacity:.8}
-.cloud2:before{width:50px;height:50px;top:-22px;left:15px}
-.cloud2:after{width:35px;height:35px;top:-15px;left:55px}
+.cloud1:before{width:60px;height:60px;top:-28px;left:20px}.cloud1:after{width:45px;height:45px;top:-20px;left:70px}
+.cloud2{width:110px;height:38px;top:22%;left:-120px;animation:cloudMove 35s linear infinite;animation-delay:8s;opacity:.7}
+.cloud2:before{width:50px;height:50px;top:-22px;left:15px}.cloud2:after{width:35px;height:35px;top:-15px;left:55px}
 .cloud3{width:170px;height:50px;top:6%;left:-180px;animation:cloudMove 45s linear infinite;animation-delay:15s}
-.cloud3:before{width:70px;height:70px;top:-32px;left:30px}
-.cloud3:after{width:50px;height:50px;top:-22px;left:85px}
+.cloud3:before{width:70px;height:70px;top:-32px;left:30px}.cloud3:after{width:50px;height:50px;top:-22px;left:85px}
 @keyframes cloudMove{to{left:110%}}
-.hill1{position:absolute;bottom:-40px;left:-10%;width:70%;height:280px;background:linear-gradient(180deg,#2ecc71,#1a8a4a);border-radius:50% 50% 0 0;transform:rotate(-3deg)}
-.hill2{position:absolute;bottom:-60px;right:-10%;width:70%;height:320px;background:linear-gradient(180deg,#27ae60,#145a32);border-radius:50% 50% 0 0;transform:rotate(3deg)}
-.tree{position:absolute;bottom:120px;font-size:70px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4))}
+.hill1{position:absolute;bottom:-40px;left:-10%;width:70%;height:280px;background:linear-gradient(180deg,#444,#111);border-radius:50% 50% 0 0}
+.hill2{position:absolute;bottom:-60px;right:-10%;width:70%;height:320px;background:linear-gradient(180deg,#333,#000);border-radius:50% 50% 0 0}
+.tree{position:absolute;bottom:120px;font-size:70px;filter:grayscale(1)}
 .tree1{left:4%}.tree2{right:5%;font-size:85px}.tree3{left:12%;bottom:90px;font-size:55px}
 
-/* Bird Canvas - Mouse Follower */
-#birdCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
-#mouseBird{
-  position:fixed;z-index:5;pointer-events:none;font-size:52px;
-  filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));
-  transition:transform .1s;will-change:left,top;
-  transform:translate(-50%,-50%);
-}
+/* ===== MOUSE BLOCKS - Mouse pe hi chipkenge ===== */
+#mouseBlocks{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.block{position:absolute;width:10px;height:10px;background:#fff;border:1px solid #000;box-shadow:0 0 8px #fff;pointer-events:none;transition:opacity .4s}
+.block.black{background:#000;border:1px solid #fff;box-shadow:0 0 8px #000}
+#mouseBird{position:fixed;z-index:9998;pointer-events:none;font-size:34px;filter:grayscale(1);transform:translate(-50%,-50%)}
+#cursorDot{position:fixed;width:14px;height:14px;background:#fff;border:2px solid #000;border-radius:50%;z-index:10000;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 12px #fff}
 
-/* ===== CONTENT ===== */
+/* ===== STORE + SLIDE EFFECT ===== */
+#main{opacity:0;pointer-events:none;transition:.5s}
+#main.show{opacity:1;pointer-events:auto}
 header{text-align:center;padding:35px 15px 10px;position:relative;z-index:2}
-.logo{font-size:52px;font-weight:900;letter-spacing:2px;text-shadow:0 5px 0 #ff006e,0 10px 25px rgba(0,0,0,.6);animation:logoBounce 2s ease-in-out infinite}
-@keyframes logoBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.04) rotate(-1deg)}}
-.logo span{color:#ffe600}
-.tag{margin-top:8px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);display:inline-block;padding:8px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.3);font-size:14px}
-.search-box{max-width:520px;margin:20px auto 0;background:white;border-radius:50px;padding:6px 6px 6px 18px;display:flex;box-shadow:0 15px 30px rgba(0,0,0,.4)}
-.search-box input{flex:1;border:none;outline:none;font-size:15px;color:#333}
-.search-box button{background:#ff006e;color:white;border:none;padding:10px 20px;border-radius:50px;font-weight:800;cursor:pointer}
-
+.logo{font-size:52px;font-weight:900;letter-spacing:2px;text-shadow:0 5px 0 #000}
+.logo span{color:#000;background:#fff;padding:0 10px;border-radius:10px;border:2px solid #fff}
+.tag{margin-top:8px;background:rgba(255,255,255,.15);display:inline-block;padding:8px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.4);font-size:14px}
+.search-box{max-width:520px;margin:20px auto 0;background:white;border-radius:50px;padding:6px 6px 6px 18px;display:flex}
+.search-box input{flex:1;border:none;outline:none;font-size:15px}
+.search-box button{background:#000;color:white;border:none;padding:10px 20px;border-radius:50px;font-weight:800}
 .container{max-width:1100px;margin:25px auto;padding:0 15px 60px;position:relative;z-index:2}
-.section-title{font-size:24px;font-weight:900;margin:20px 0 15px;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.section-title{font-size:24px;font-weight:900;margin:20px 0 15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.card{background:rgba(255,255,255,.95);color:#222;border-radius:22px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.4);transition:.3s;position:relative}
-.card:hover{transform:translateY(-10px) rotate(-1deg) scale(1.02);box-shadow:0 25px 45px rgba(0,0,0,.5)}
-.card-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:70px;position:relative}
-.c1{background:linear-gradient(135deg,#ff9a9e,#fecfef)}.c2{background:linear-gradient(135deg,#a18cd1,#fbc2eb)}.c3{background:linear-gradient(135deg,#84fab0,#8fd3f4)}.c4{background:linear-gradient(135deg,#ffecd2,#fcb69f)}.c5{background:linear-gradient(135deg,#f6d365,#fda085)}.c6{background:linear-gradient(135deg,#667eea,#764ba2)}
-.badge{position:absolute;top:10px;left:10px;background:#ff006e;color:white;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px}
-.card-body{padding:14px}
-.card-body h3{font-size:17px;line-height:1.3}
-.card-body p{font-size:13px;color:#666;margin:6px 0 10px}
-.price{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.price b{font-size:19px;color:#ff006e}.price s{color:#999;font-size:13px}
-.buy{display:block;text-align:center;background:#25D366;color:white;text-decoration:none;padding:11px;border-radius:12px;font-weight:800;font-size:15px}
-.buy:hover{background:#1eb856}
-.float-wa{position:fixed;bottom:20px;right:20px;background:#25D366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.5);z-index:10;animation:waPulse 1.5s infinite}
-@keyframes waPulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
-.hint{text-align:center;margin-top:10px;font-size:13px;opacity:.9;background:rgba(0,0,0,.35);display:inline-block;padding:6px 14px;border-radius:20px}
+.card{background:#fff;color:#222;border-radius:22px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.6);border:2px solid #000;opacity:0;transform:translateY(80px) translateX(-40px) scale(.9)}
+#main.show .card{animation:slideIn .7s ease forwards}
+#main.show .card:nth-child(1){animation-delay:.1s}
+#main.show .card:nth-child(2){animation-delay:.25s}
+#main.show .card:nth-child(3){animation-delay:.4s}
+#main.show .card:nth-child(4){animation-delay:.55s}
+#main.show .card:nth-child(5){animation-delay:.7s}
+#main.show .card:nth-child(6){animation-delay:.85s}
+@keyframes slideIn{to{opacity:1;transform:translateY(0) translateX(0) scale(1)}}
+.card:hover{transform:translateY(-10px) scale(1.02) !important}
+.card-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:70px;filter:grayscale(1);position:relative}
+.c1{background:linear-gradient(135deg,#ddd,#999)}.c2{background:linear-gradient(135deg,#bbb,#666)}.c3{background:linear-gradient(135deg,#eee,#aaa)}.c4{background:linear-gradient(135deg,#ccc,#777)}.c5{background:linear-gradient(135deg,#fff,#999)}.c6{background:linear-gradient(135deg,#888,#222)}
+.badge{position:absolute;top:10px;left:10px;background:#000;color:white;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px}
+.card-body{padding:14px}.card-body h3{font-size:17px}.card-body p{font-size:13px;color:#666;margin:6px 0 10px}
+.price{display:flex;gap:8px;margin-bottom:12px}.price b{font-size:19px}.price s{color:#999;font-size:13px}
+.buy{display:block;text-align:center;background:#000;color:white;text-decoration:none;padding:11px;border-radius:12px;font-weight:800;font-size:15px;border:2px solid #000}
+.buy:hover{background:#fff;color:#000}
+.float-wa{position:fixed;bottom:20px;right:20px;background:#000;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:10;border:2px solid #fff}
+.hint{text-align:center;margin-top:10px;font-size:13px;background:rgba(0,0,0,.6);display:inline-block;padding:6px 14px;border-radius:20px}
 .center{text-align:center}
 </style>
 </head>
 <body>
 
-<!-- CARTOON BACKGROUND -->
-<div class="sky">
-  <div class="sun">😊</div>
-  <div class="cloud cloud1"></div>
-  <div class="cloud cloud2"></div>
-  <div class="cloud cloud3"></div>
-  <div class="hill1"></div>
-  <div class="hill2"></div>
-  <div class="tree tree1">🌳</div>
-  <div class="tree tree2">🌲</div>
-  <div class="tree tree3">🌳</div>
+<div id="intro">
+  <div class="intro-bird">🐦</div>
+  <div class="intro-logo">SAAD <span>STORE</span> ✨</div>
+  <div class="intro-sub">Black & White Edition • Premium Ebooks</div>
+  <div style="color:#888;font-size:13px">Mouse hilao - Chote blocks mouse pe hi chalenge ⬛⬜</div>
+  <button class="enter-btn" onclick="enterStore()">🛒 ENTER STORE →</button>
+  <div class="intro-small">© 2026 SAAD STORE • WhatsApp: 0336-1841885</div>
 </div>
 
-<canvas id="birdCanvas"></canvas>
-<div id="mouseBird">🐦</div>
+<div class="sky">
+  <div class="sun">😊</div>
+  <div class="cloud cloud1"></div><div class="cloud cloud2"></div><div class="cloud cloud3"></div>
+  <div class="hill1"></div><div class="hill2"></div>
+  <div class="tree tree1">🌳</div><div class="tree tree2">🌲</div><div class="tree tree3">🌳</div>
+</div>
 
+<div id="mouseBlocks"></div>
+<div id="mouseBird">🐦</div>
+<div id="cursorDot"></div>
+
+<div id="main">
 <header>
   <div class="logo">SAAD <span>STORE ✨</span></div>
-  <div class="tag">🔥 Best Ebooks • Instant Delivery on WhatsApp • Pakistan No.1 Store</div>
-  <div class="search-box"><input placeholder="Search ebook... Example: Mindset"><button>Search</button></div>
-  <div style="margin-top:12px"><span class="hint">👆 Mouse hilao - Chirya tumhare peeche peeche aayegi! 🐦</span></div>
+  <div class="tag">⚫⚪ Black & White Edition • Instant Delivery on WhatsApp</div>
+  <div class="search-box"><input placeholder="Search ebook..."><button>Search</button></div>
+  <div style="margin-top:12px"><span class="hint">👆 Mouse hilao - Blocks mouse pe hi ghumenge! ⬛⬜</span></div>
 </header>
-
 <div class="container">
   <div class="section-title">🔥 Trending Ebooks</div>
   <div class="grid">
-    <div class="card"><div class="card-img c1"><span class="badge">BEST SELLER</span>🧠</div><div class="card-body"><h3>Mindset Mastery - Urdu + English</h3><p>⭐ 4.9 • 2,300+ Sold • PDF</p><div class="price"><b>Rs 299</b><s>Rs 999</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Mindset%20Mastery%20Ebook%20chahiye%20(Rs%20299)" target="_blank">📲 Buy on WhatsApp</a></div></div>
-    <div class="card"><div class="card-img c2"><span class="badge">NEW</span>💰</div><div class="card-body"><h3>Money Making Secrets</h3><p>⭐ 4.8 • 1,800+ Sold • PDF</p><div class="price"><b>Rs 349</b><s>Rs 1299</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Money%20Making%20Secrets%20chahiye" target="_blank">📲 Buy on WhatsApp</a></div></div>
+    <div class="card"><div class="card-img c1"><span class="badge">BEST SELLER</span>🧠</div><div class="card-body"><h3>Mindset Mastery - Urdu + English</h3><p>⭐ 4.9 • 2,300+ Sold • PDF</p><div class="price"><b>Rs 299</b><s>Rs 999</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Mindset%20Mastery%20chahiye" target="_blank">📲 Buy on WhatsApp</a></div></div>
+    <div class="card"><div class="card-img c2"><span class="badge">NEW</span>💰</div><div class="card-body"><h3>Money Making Secrets</h3><p>⭐ 4.8 • 1,800+ Sold • PDF</p><div class="price"><b>Rs 349</b><s>Rs 1299</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Money%20Secrets%20chahiye" target="_blank">📲 Buy on WhatsApp</a></div></div>
     <div class="card"><div class="card-img c3"><span class="badge">HOT</span>📚</div><div class="card-body"><h3>Islamic Motivation Pack (50 Books)</h3><p>⭐ 5.0 • 3,100+ Sold • Bundle</p><div class="price"><b>Rs 499</b><s>Rs 1999</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Islamic%20Pack%20chahiye" target="_blank">📲 Buy on WhatsApp</a></div></div>
-    <div class="card"><div class="card-img c4"><span class="badge">TRENDING</span>💪</div><div class="card-body"><h3>Self Confidence Booster</h3><p>⭐ 4.9 • 1,500+ Sold • PDF</p><div class="price"><b>Rs 249</b><s>Rs 899</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Self%20Confidence%20Ebook%20chahiye" target="_blank">📲 Buy on WhatsApp</a></div></div>
+    <div class="card"><div class="card-img c4"><span class="badge">TRENDING</span>💪</div><div class="card-body"><h3>Self Confidence Booster</h3><p>⭐ 4.9 • 1,500+ Sold • PDF</p><div class="price"><b>Rs 249</b><s>Rs 899</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Self%20Confidence%20chahiye" target="_blank">📲 Buy on WhatsApp</a></div></div>
     <div class="card"><div class="card-img c5"><span class="badge">OFFER</span>🎓</div><div class="card-body"><h3>Study Hacks - Topper Guide</h3><p>⭐ 4.7 • 980+ Sold • PDF</p><div class="price"><b>Rs 199</b><s>Rs 799</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Study%20Hacks%20chahiye" target="_blank">📲 Buy on WhatsApp</a></div></div>
     <div class="card"><div class="card-img c6"><span class="badge">PREMIUM</span>🚀</div><div class="card-body"><h3>Business Start-up Bundle (100+ Books)</h3><p>⭐ 5.0 • 2,700+ Sold • Mega Bundle</p><div class="price"><b>Rs 999</b><s>Rs 4999</s></div><a class="buy" href="https://wa.me/923361841885?text=Assalam-o-Alaikum!%20Mujhe%20Business%20Bundle%20chahiye" target="_blank">📲 Buy on WhatsApp</a></div></div>
   </div>
   <p class="center" style="margin-top:30px;opacity:.9">© 2026 SAAD STORE • Made with ❤️ in Pakistan • WhatsApp: 0336-1841885</p>
 </div>
-
+</div>
 <a class="float-wa" href="https://wa.me/923361841885" target="_blank">💬</a>
 
 <script>
-// ===== MOUSE FOLLOW BIRD =====
-let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
-let birdX = mouseX, birdY = mouseY;
-let birdEl = document.getElementById('mouseBird');
-document.addEventListener('mousemove', e=>{
-  mouseX = e.clientX; mouseY = e.clientY;
+function enterStore(){
+  document.getElementById('intro').classList.add('hide');
+  document.getElementById('main').classList.add('show');
+  setTimeout(()=>{document.getElementById('intro').style.display='none'},700);
+}
+
+// ===== BLOCKS ON MOUSE - Mouse pe hi chipke rahenge =====
+let mouseX=innerWidth/2, mouseY=innerHeight/2;
+let blocksContainer=document.getElementById('mouseBlocks');
+let cursorDot=document.getElementById('cursorDot');
+let birdEl=document.getElementById('mouseBird');
+let blocks=[];
+let colors=['white','black','white','black','white'];
+
+// Pehle se 14 chote blocks banao jo mouse ke around ghumenge
+for(let i=0;i<14;i++){
+  let d=document.createElement('div');
+  d.className='block '+(i%2==0?'':'black');
+  let s=6+Math.random()*10;
+  d.style.width=s+'px'; d.style.height=s+'px';
+  blocksContainer.appendChild(d);
+  blocks.push({el:d, angle:(Math.PI*2/14)*i, dist:18+Math.random()*28, speed:0.04+Math.random()*0.05, size:s});
+}
+
+let birdX=mouseX, birdY=mouseY;
+document.addEventListener('mousemove',e=>{
+  mouseX=e.clientX; mouseY=e.clientY;
+  cursorDot.style.left=mouseX+'px'; cursorDot.style.top=mouseY+'px';
+  // Har move pe ek naya chota block mouse pe hi spawn ho - trail
+  let trail=document.createElement('div');
+  trail.className='block '+(Math.random()>0.5?'':'black');
+  let ts=4+Math.random()*7;
+  trail.style.width=ts+'px'; trail.style.height=ts+'px';
+  trail.style.left=(mouseX+ (Math.random()*20-10))+'px';
+  trail.style.top=(mouseY+ (Math.random()*20-10))+'px';
+  trail.style.transform=`rotate(${Math.random()*360}deg)`;
+  blocksContainer.appendChild(trail);
+  setTimeout(()=>{trail.style.opacity='0'; setTimeout(()=>trail.remove(),400)},350);
 });
-document.addEventListener('touchmove', e=>{
-  mouseX = e.touches[0].clientX; mouseY = e.touches[0].clientY;
-},{passive:true});
+document.addEventListener('touchmove',e=>{mouseX=e.touches[0].clientX; mouseY=e.touches[0].clientY},{passive:true});
 
-function animateBird(){
-  // Bird thora peeche se aayegi - smooth lagayega
-  birdX += (mouseX - birdX) * 0.08;
-  birdY += (mouseY - birdY) * 0.08;
-  let angle = (mouseX - birdX) > 0 ? 1 : -1;
-  let flap = Math.sin(Date.now()/90)*8;
-  birdEl.style.left = birdX + 'px';
-  birdEl.style.top = (birdY + flap - 40) + 'px';
-  birdEl.style.transform = `translate(-50%,-50%) scaleX(${angle}) rotate(${flap}deg)`;
-  requestAnimationFrame(animateBird);
-}
-animateBird();
-
-// ===== BACKGROUND FLOCK BIRDS (Canvas) =====
-let canvas = document.getElementById('birdCanvas');
-let ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-let birds = [];
-for(let i=0;i<6;i++){
-  birds.push({x:Math.random()*canvas.width, y:Math.random()*200+50, speed:1+Math.random()*1.5, size:14+Math.random()*10, phase:Math.random()*100});
-}
-function drawBirds(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  birds.forEach(b=>{
-    b.x += b.speed; if(b.x>canvas.width+40){b.x=-40; b.y=Math.random()*200+40}
-    let flap = Math.sin(Date.now()/120 + b.phase)*6;
-    ctx.font = b.size+'px serif';
-    ctx.fillText('🐦', b.x, b.y + flap);
-    // choti chirya ki dum wali line
-    ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(b.x-20,b.y+5); ctx.stroke();
+function animate(){
+  // Blocks mouse ke around circle me ghumenge - mouse pe hi
+  blocks.forEach((b,idx)=>{
+    b.angle+=b.speed;
+    let x=mouseX + Math.cos(b.angle)*b.dist;
+    let y=mouseY + Math.sin(b.angle)*b.dist;
+    let rot=Date.now()/10 + idx*20;
+    b.el.style.left=x+'px'; b.el.style.top=y+'px';
+    b.el.style.transform=`translate(-50%,-50%) rotate(${rot}deg) scale(${1+Math.sin(Date.now()/200+idx)*0.3})`;
   });
-  requestAnimationFrame(drawBirds);
+  // Bird bhi thora peeche
+  birdX+=(mouseX-birdX)*0.08; birdY+=(mouseY-birdY)*0.08;
+  birdEl.style.left=birdX+'px'; birdEl.style.top=(birdY-55)+'px';
+  requestAnimationFrame(animate);
 }
-drawBirds();
-window.addEventListener('resize',()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight});
-
-// ===== 3D PARALLAX - Background mouse se hilega =====
-document.addEventListener('mousemove', e=>{
-  let x = (e.clientX/window.innerWidth - 0.5)*20;
-  let y = (e.clientY/window.innerHeight - 0.5)*20;
-  document.querySelector('.sky').style.transform = `translate(${x*0.3}px, ${y*0.3}px) scale(1.05)`;
-  document.querySelector('header').style.transform = `translate(${x*-0.2}px, ${y*-0.2}px)`;
-});
+animate();
 </script>
 </body>
 </html>
