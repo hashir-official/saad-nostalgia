@@ -1,167 +1,93 @@
-a<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI EDITING MASTERY - 3D Ebook by Saad</title>
+<title>Saad's Ebook Store - 8 Premium Ebooks</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#05010f;color:#fff;overflow-x:hidden}
-#bg{position:fixed;inset:0;z-index:0}
-#topo{position:fixed;inset:0;z-index:1;opacity:.4;pointer-events:none}
-.wrap{position:relative;z-index:2;max-width:1100px;margin:auto;padding:20px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:15px 0}
-.logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,#ff6b9d,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.top a{background:#fff;color:#000;padding:9px 18px;border-radius:100px;font-weight:800;text-decoration:none;font-size:13px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:40px 0 20px}
-@media(max-width:750px){.hero{grid-template-columns:1fr;text-align:center}}
-.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:100px;font-size:12px;letter-spacing:1.5px}
-h1{font-size:clamp(42px,7vw,72px);line-height:.95;margin:18px 0;background:linear-gradient(90deg,#ff6b9d,#ffd93d,#a78bfa,#60a5fa);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
-@keyframes shine{to{background-position:300% 0}}
-h1 span{font-size:clamp(18px,3vw,26px);display:block;margin-top:8px;-webkit-text-fill-color:#fff;opacity:.9}
-.sub{opacity:.85;line-height:1.7;margin:12px 0 20px;font-size:16px}
-.points{display:flex;gap:10px;flex-wrap:wrap}
-.points span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:100px;font-size:13px}
-.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-.btn1{background:linear-gradient(45deg,#ff6b9d,#a78bfa,#60a5fa);color:#fff;border:none;padding:16px 30px;border-radius:100px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 15px 35px rgba(255,107,157,.5)}
-.btn2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:16px 26px;border-radius:100px;font-weight:700;cursor:pointer}
-.small{margin-top:12px;font-size:13px;opacity:.6}
-
-/* 3D BOOK */
-.book-wrap{perspective:1200px;display:flex;justify-content:center}
-.book{width:280px;height:400px;position:relative;transform-style:preserve-3d;transform:rotateY(-25deg) rotateX(8deg);transition:.2s;cursor:pointer}
-.book .cover{position:absolute;inset:0;border-radius:12px 18px 18px 12px;background:linear-gradient(135deg,#ff6b9d 0%,#7c3aed 45%,#2563eb 100%);padding:28px 22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px rgba(0,0,0,.6);backface-visibility:hidden}
-.book .spine{position:absolute;left:-18px;top:5px;bottom:5px;width:36px;background:#1e1b4b;transform:rotateY(-70deg) translateZ(-10px);border-radius:5px}
-.cover h2{font-size:34px;line-height:1}
-.cover h2 small{font-size:16px;display:block;opacity:.9;margin-top:5px}
-.cover .mid{font-size:14px;line-height:1.6;background:rgba(255,255,255,.2);padding:12px;border-radius:12px}
-.cover .foot{display:flex;justify-content:space-between;align-items:center}
-.price-tag{background:#ffd93d;color:#000;padding:8px 14px;border-radius:100px;font-weight:900}
-.float{animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-
-.section{padding:50px 0 10px}
-.sec-title{font-size:clamp(28px,5vw,42px);text-align:center}
-.sec-sub{text-align:center;opacity:.7;margin:10px 0 25px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);padding:22px;border-radius:22px;transition:.3s}
-.card:hover{transform:translateY(-8px);background:rgba(255,255,255,.16)}
-.card span{font-size:32px}
-.card h3{margin:10px 0 6px;font-size:17px}
-.card p{font-size:13.5px;opacity:.75;line-height:1.6}
-.chapter{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:18px 20px;border-radius:16px;display:flex;gap:16px;align-items:center;margin-bottom:12px}
-.chapter b{background:linear-gradient(45deg,#ff6b9d,#a78bfa);min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px}
-.chapter p{font-size:13px;opacity:.75;margin-top:3px}
-.price-box{background:linear-gradient(135deg,rgba(255,107,157,.25),rgba(96,165,250,.25));border:1px solid rgba(255,255,255,.3);border-radius:28px;padding:35px 25px;text-align:center;margin-top:40px}
-.price-box h2{font-size:42px}
-.price-box h2 s{font-size:20px;opacity:.5}
-.price-box h2 small{font-size:16px}
-.review{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:700px){.review{grid-template-columns:1fr}}
-.rev{background:rgba(255,255,255,.08);padding:20px;border-radius:20px}
-.rev p{font-size:14px;line-height:1.6;opacity:.85}
-.rev b{display:block;margin-top:12px;color:#ffd93d}
-.faq{background:rgba(255,255,255,.07);padding:16px 18px;border-radius:14px;margin-bottom:10px}
-.faq b{display:block;margin-bottom:5px}
-.faq p{font-size:13px;opacity:.75}
-footer{text-align:center;padding:40px 0;opacity:.6;font-size:13px}
-.wa{position:fixed;bottom:20px;right:20px;z-index:10;background:#25D366;color:#fff;padding:14px 20px;border-radius:100px;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a0f;color:#fff;overflow-x:hidden;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5%}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:#ff3d00}
+.badge{background:#ff3d00;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700}
+.hero{text-align:center;padding:20px 20px 0}
+.hero h1{font-size:clamp(28px,5vw,52px);line-height:1.1}.hero h1 span{color:#ffcc00}
+.hero p{opacity:.7;margin-top:10px;font-size:15px}
+.slider-wrap{position:relative;max-width:1100px;margin:20px auto;height:480px;display:flex;align-items:center;justify-content:center}
+.slider{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:1200px}
+.card{position:absolute;width:260px;height:380px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:all .65s cubic-bezier(.25,1,.35,1);cursor:pointer;box-shadow:0 20px 50px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);opacity:0;pointer-events:none;transform:translateX(0) scale(.7)}
+.card.active{opacity:1;z-index:5;transform:translateX(0) scale(1.05);pointer-events:auto}
+.card.prev1{opacity:.9;z-index:4;transform:translateX(-280px) scale(.88) rotateY(18deg)}
+.card.next1{opacity:.9;z-index:4;transform:translateX(280px) scale(.88) rotateY(-18deg)}
+.card.prev2{opacity:.4;z-index:3;transform:translateX(-500px) scale(.72) rotateY(25deg)}
+.card.next2{opacity:.4;z-index:3;transform:translateX(500px) scale(.72) rotateY(-25deg)}
+.card .icon{font-size:42px}
+.card h2{font-size:26px;line-height:1.1;margin:12px 0 8px}
+.card p{font-size:13px;opacity:.85;line-height:1.5}
+.card .price{margin-top:14px}
+.card .price b{font-size:24px}.card .price s{opacity:.6;font-size:14px;margin-left:6px}
+.btn{background:#fff;color:#000;border:none;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
+.c1{background:linear-gradient(160deg,#E1306C,#833AB4)} .c2{background:linear-gradient(160deg,#4285F4,#34A853)} .c3{background:linear-gradient(160deg,#1877F2,#0A4AA3)} .c4{background:linear-gradient(160deg,#0A66C2,#004182)} .c5{background:linear-gradient(160deg,#FF6B6B,#8E44AD)} .c6{background:linear-gradient(160deg,#7B2FF7,#00C9A7)} .c7{background:linear-gradient(160deg,#F7DF1E,#000)} .c7 h2,.c7 p{color:#000} .c7 .btn{background:#000;color:#F7DF1E} .c8{background:linear-gradient(160deg,#000,#25F4EE)}
+.arrows{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.arrows button{width:58px;height:58px;border-radius:50%;border:1px solid #333;background:#1a1a22;color:#fff;font-size:24px;cursor:pointer;transition:.2s}.arrows button:hover{background:#ff3d00;transform:scale(1.1)}
+.dots{display:flex;gap:8px;justify-content:center;margin:16px 0}.dots span{width:8px;height:8px;border-radius:20px;background:#333;transition:.3s;cursor:pointer}.dots span.active{width:28px;background:#ff3d00}
+.info{text-align:center;min-height:60px;padding:0 20px}.info h3{font-size:22px}.info p{opacity:.7;font-size:14px}
+.bottom{max-width:900px;margin:20px auto 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:0 20px;text-align:center}.bottom div{background:#15151d;padding:16px;border-radius:14px;font-size:13px}
+.bottom b{display:block;font-size:18px;margin-bottom:4px}
+@media(max-width:700px){.card.prev2,.card.next2{display:none}.card.prev1{transform:translateX(-170px) scale(.78)}.card.next1{transform:translateX(170px) scale(.78)}.slider-wrap{height:430px}.bottom{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas><canvas id="topo"></canvas>
-<div class="wrap">
-<div class="top"><div class="logo">SAAD • AI EDITING</div><a href="#buy">BUY NOW 🔥</a></div>
-
-<div class="hero">
-<div>
-<div class="badge">✨ BEST SELLER • 2026 • URDU + ENGLISH ✨</div>
-<h1>AI EDITING<br>MASTERY<span>Seekho. Edit Karo. Paisa Kamao. 💰</span></h1>
-<p class="sub">Ab editing ke liye ghante nahi, sirf <b>AI + 10 Minute</b> chahiye. Is Ebook me maine apna poora secret system de diya hai - jisse main Reels, YouTube Shorts aur Client ka kaam karta hun.</p>
-<div class="points"><span>✅ 120+ Pages</span><span>🎬 CapCut + AI Tools</span><span>💻 Mobile Se Bhi</span><span>🔥 Lifetime Access</span></div>
-<div class="btns"><button class="btn1" onclick="buy()">📥 EBOOK LO - Rs. 499 Only</button><button class="btn2" onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">👀 Pehle Dekho</button></div>
-<div class="small">⭐ 4.9/5 Rating • 1200+ Students • 7-Day Money Back Guarantee</div>
-</div>
-
-<div class="book-wrap"><div class="float"><div class="book" id="book">
-<div class="spine"></div>
-<div class="cover">
-<div><div style="font-size:12px;letter-spacing:2px">SAAD PRESENTS</div><h2>AI EDITING<small>MASTERY</small></h2></div>
-<div class="mid">🎬 CapCut + AI<br>✨ Viral Reels Formula<br>💰 Freelancing Guide<br>🤖 50+ AI Prompts Free</div>
-<div class="foot"><span>⭐ 4.9 • 1200+ Students</span><span class="price-tag">Rs. 499</span></div>
-</div></div></div></div>
-</div>
-
-<div class="section" id="learn">
-<h2 class="sec-title">Is Ebook Me Kya Seekhoge? 🤔</h2><p class="sec-sub">Zero se Pro tak - sab kuch step-by-step</p>
-<div class="grid">
-<div class="card"><span>🤖</span><h3>AI Se Editing</h3><p>ChatGPT, CapCut AI, Auto Captions, AI Voice, AI Effects - sab tools ka poora istemal.</p></div>
-<div class="card"><span>🎬</span><h3>Viral Reels Formula</h3><p>Hook, Music, Cuts, Text - wo formula jo views lata hai, with live examples.</p></div>
-<div class="card"><span>✨</span><h3>Trending Effects</h3><p>3D Zoom, Velocity, Smooth Transitions, Cinematic Color Grading - mobile se.</p></div>
-<div class="card"><span>💰</span><h3>Freelancing</h3><p>Fiverr, Upwork, Instagram se clients kaise laayein aur Rs. 50k+ kaise kamaayein.</p></div>
-<div class="card"><span>📝</span><h3>50+ AI Prompts</h3><p>Ready-made prompts jo main khud use karta hun - copy paste aur kaam shuru.</p></div>
-<div class="card"><span>📱</span><h3>Mobile Editing</h3><p>Bina laptop ke sirf mobile se professional editing - poora setup.</p></div>
-</div>
-</div>
-
-<div class="section">
-<h2 class="sec-title">Chapters - Andar Kya Hai? 📚</h2><p class="sec-sub">7 Chapters • 120 Pages • 30+ Videos Links</p>
-<div class="chapter"><b>01</b><div><h4>AI Editing Ki Duniya Me Welcome</h4><p>AI kya hai? Editing ka future kyun AI hai?</p></div></div>
-<div class="chapter"><b>02</b><div><h4>Best AI Tools Setup</h4><p>Free tools - CapCut, Canva, ChatGPT, ElevenLabs ka setup</p></div></div>
-<div class="chapter"><b>03</b><div><h4>Reels Editing - Step by Step</h4><p>Hook se leke Export tak poora process</p></div></div>
-<div class="chapter"><b>04</b><div><h4>Viral Effects & Transitions</h4><p>Trending effects jo 2026 me chal rahe hain</p></div></div>
-<div class="chapter"><b>05</b><div><h4>AI Voice, Captions & Thumbnail</h4><p>Auto captions, AI voiceover, click-worthy thumbnail</p></div></div>
-<div class="chapter"><b>06</b><div><h4>Client Work & Freelancing</h4><p>Portfolio, Pricing, Client se baat karne ka tareeqa</p></div></div>
-<div class="chapter"><b>07</b><div><h4>30 Din Ka Action Plan</h4><p>Roz kya karna hai - 30 din me earning shuru</p></div></div>
-</div>
-
-<div class="price-box" id="buy">
-<div class="badge">🔥 LIMITED OFFER - 70% OFF</div>
-<h2 style="margin:15px 0"><s>Rs. 1,999</s> Rs. 499 <small>/ Only</small></h2>
-<p style="opacity:.8">Ebook + 50 Prompts + Bonus Templates + Lifetime Updates</p>
-<button class="btn1" style="margin-top:20px;font-size:19px;padding:18px 40px" onclick="buy()">🚀 ABHI DOWNLOAD KARO</button>
-<p style="margin-top:12px;font-size:13px;opacity:.6">✅ Instant Download • ✅ JazzCash / Easypaisa / Bank Transfer • ✅ 7-Day Money Back</p>
-</div>
-
-<div class="section">
-<h2 class="sec-title">Students Kya Kehte Hain? ❤️</h2>
-<div class="review">
-<div class="rev"><p>"Bhai maine pehli baar AI se reel banayi, 100k views aaye! Ye ebook best hai, sab Urdu me asaan samjhaya hua hai."</p><b>⭐⭐⭐⭐⭐ - Ahmed, Lahore</b></div>
-<div class="rev"><p>"Maine 2 clients liye sirf is ebook se seekh ke. Rs. 499 me itna value, yakeen nahi aaya. Highly recommended!"</p><b>⭐⭐⭐⭐⭐ - Ayesha, Karachi</b></div>
-<div class="rev"><p>"Mobile se hi editing seekh li. Pehle lagta tha laptop chahiye, ab sab mobile pe karta hun."</p><b>⭐⭐⭐⭐⭐ - Bilal, Rawalpindi</b></div>
-<div class="rev"><p>"Prompts wala section to gold hai. Copy paste karo aur viral reel ready. Thank you Saad bhai!"</p><b>⭐⭐⭐⭐⭐ - Fatima, Islamabad</b></div>
-</div>
-</div>
-
-<div class="section">
-<h2 class="sec-title">FAQs ❓</h2>
-<div class="faq"><b>Kya mujhe laptop chahiye?</b><p>Nahi! Poora course mobile se ho jayega. Laptop ho to aur behtar hai.</p></div>
-<div class="faq"><b>Mujhe editing nahi aati, kya seekh paunga?</b><p>Haan, ye ebook bilkul beginners ke liye hai. Zero se start hai.</p></div>
-<div class="faq"><b>Payment kaise karun?</b><p>JazzCash, Easypaisa ya Bank Transfer. Buy pe click kar ke WhatsApp pe message karo.</p></div>
-<div class="faq"><b>Refund milega?</b><p>Haan, 7 din ke andar agar pasand na aaye to full refund.</p></div>
-</div>
-
-<footer>© 2026 Saad - AI Editing Mastery • Made with ❤️ in Pakistan</footer>
-</div>
-<a class="wa" href="https://wa.me/923000000000?text=Salam%20Saad%20bhai%2C%20mujhe%20AI%20Editing%20Ebook%20chahiye" target="_blank">💬 WhatsApp Pe Order Karo</a>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<header><div class="logo">SAAD<span>.STORE</span></div><div class="badge">8 EBOOKS BUNDLE 🔥</div></header>
+<div class="hero"><h1>Learn Ads. <span>Earn Real.</span></h1><p>Arrow dabao aur agli ebook slide ho ke dekhlo - bilkul cans wali smoothness ke sath</p></div>
+<div class="slider-wrap"><div class="slider" id="slider"></div></div>
+<div class="arrows"><button onclick="move(-1)">←</button><button onclick="move(1)">→</button></div>
+<div class="dots" id="dots"></div>
+<div class="info"><h3 id="title">Instagram Ads Mastery</h3><p id="desc">Reels + Story Ads se clients kaise laayein - Full Step by Step</p></div>
+<div class="bottom"><div><b>⚡ Instant Access</b>Payment ke baad turant download</div><div><b>📱 Mobile Friendly</b>Phone pe bhi asani se parhein</div><div><b>🇵🇰 Urdu + English</b>Asan language me samjhaya hua</div></div>
 <script>
-function buy(){ window.open('https://wa.me/923000000000?text=Salam%20Saad%20bhai%2C%20mujhe%20AI%20Editing%20Ebook%20Rs.499%20me%20chahiye','_blank'); }
-// 3D Book tilt
-let book=document.getElementById('book');
-addEventListener('mousemove',e=>{let x=(e.clientX/innerWidth-.5)*2, y=(e.clientY/innerHeight-.5)*2; book.style.transform=`rotateY(${-25+x*20}deg) rotateX(${8-y*12}deg)`;});
-// 3D BG
-let scene=new THREE.Scene(); let camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,1000);
-let renderer=new THREE.WebGLRenderer({canvas:document.getElementById('bg'),alpha:true}); renderer.setSize(innerWidth,innerHeight); camera.position.z=9;
-let objs=[]; let cols=[0xff6b9d,0xa78bfa,0x60a5fa,0xffd93d,0x34d399];
-for(let i=0;i<50;i++){let g=Math.random()<.5?new THREE.TorusGeometry(.3,.1,8,20):new THREE.OctahedronGeometry(.4);let m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:cols[i%5],wireframe:Math.random()>.5,transparent:true,opacity:.7}));m.position.set((Math.random()-.5)*16,(Math.random()-.5)*10,(Math.random()-.5)*4);m.userData={rx:Math.random()*.02,ry:Math.random()*.02,y:m.position.y,i:i};scene.add(m);objs.push(m);}
-let pg=new THREE.BufferGeometry(); let pp=new Float32Array(400*3); for(let i=0;i<400*3;i++) pp[i]=(Math.random()-.5)*20; pg.setAttribute('position',new THREE.BufferAttribute(pp,3)); let pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:.05,transparent:true,opacity:.8})); scene.add(pts);
-function anim(){requestAnimationFrame(anim);let t=Date.now()*.001;objs.forEach(o=>{o.rotation.x+=o.userData.rx;o.rotation.y+=o.userData.ry;o.position.y=o.userData.y+Math.sin(t*1.5+o.userData.i)*.6;});pts.rotation.y+=.001;renderer.render(scene,camera);} anim();
-// Topography
-let tc=document.getElementById('topo'); let tctx=tc.getContext('2d'); function sz(){tc.width=innerWidth;tc.height=innerHeight;} sz(); addEventListener('resize',sz);
-function draw(){tctx.clearRect(0,0,tc.width,tc.height);let t=Date.now()*.0004;for(let y=0;y<tc.height;y+=30){tctx.beginPath();for(let x=0;x<=tc.width;x+=12){let yy=y+Math.sin(x*.008+y*.02+t*2)*18;if(x===0)tctx.moveTo(x,yy);else tctx.lineTo(x,yy);}tctx.strokeStyle='rgba(96,165,250,.18)';tctx.stroke();}requestAnimationFrame(draw);} draw();
+const data=[
+{icon:"📸",t:"Instagram Ads Mastery",d:"Reels + Story Ads se clients kaise laayein - Full Step by Step",c:"c1",price:"999"},
+{icon:"🔍",t:"Google Ads Pro",d:"Search + YouTube Ads se high paying clients pakro",c:"c2",price:"999"},
+{icon:"💙",t:"Meta Ads Expert",d:"Facebook + Instagram Ads ka complete formula",c:"c3",price:"999"},
+{icon:"💼",t:"LinkedIn Ads",d:"B2B clients aur premium brands ke liye LinkedIn Ads",c:"c4",price:"999"},
+{icon:"🎨",t:"Canva Ads Design",d:"Ads ke liye viral designs jo click karwayein",c:"c5",price:"799"},
+{icon:"🏆",t:"Canva Master Class",d:"Canva se A to Z - Thumbnails se leke Brand Kit tak",c:"c6",price:"1299"},
+{icon:"⚡",t:"JavaScript Master Class",d:"JS seekho, websites banao aur freelancing start karo",c:"c7",price:"1499"},
+{icon:"🎵",t:"TikTok Ads",d:"TikTok pe viral ads - Low budget, high sales",c:"c8",price:"999"},
+];
+let cur=0;
+const slider=document.getElementById('slider');
+const dotsBox=document.getElementById('dots');
+data.forEach((e,i)=>{
+let div=document.createElement('div');
+div.className='card '+e.c;
+div.innerHTML=`<div><div class="icon">${e.icon}</div><h2>${e.t}</h2><p>${e.d}</p></div><div><div class="price"><b>Rs ${e.price}</b> <s>Rs 2999</s></div><button class="btn" onclick="buy('${e.t}')">BUY NOW →</button></div>`;
+div.onclick=()=>{cur=i;render()};
+slider.appendChild(div);
+let d=document.createElement('span');d.onclick=()=>{cur=i;render()};dotsBox.appendChild(d);
+});
+function render(){
+const cards=[...document.querySelectorAll('.card')];
+cards.forEach((card,i)=>{
+card.className='card '+data[i].c;
+let diff=i-cur;
+if(diff===0) card.classList.add('active');
+else if(diff===1||diff===-7) card.classList.add('next1');
+else if(diff===-1||diff===7) card.classList.add('prev1');
+else if(diff===2||diff===-6) card.classList.add('next2');
+else if(diff===-2||diff===6) card.classList.add('prev2');
+});
+document.getElementById('title').innerText=data[cur].t;
+document.getElementById('desc').innerText=data[cur].d;
+[...dotsBox.children].forEach((d,i)=>d.className=i===cur?'active':'');
+}
+function move(dir){cur=(cur+dir+data.length)%data.length;render()}
+function buy(name){alert(name+" - Order ke liye WhatsApp pe message karein!")}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+let startX=0;slider.addEventListener('touchstart',e=>startX=e.touches[0].clientX);slider.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(dx<-50)move(1);if(dx>50)move(-1)});
+render();
+setInterval(()=>{move(1)},5000);
 </script>
 </body>
 </html>
